@@ -1,5 +1,9 @@
 # OncoLens AI
 
+**[Launch the live demo ↗](https://harsh-052005.github.io/OncoLens-AI/)**
+
+The GitHub Pages demo runs the exported model and generates PDFs in your browser. Cases stay in the current tab for up to eight hours or until you close it. Use the local setup below for the FastAPI server, bearer keys and database.
+
 [![Sandbox checks](https://github.com/harsh-052005/OncoLens-AI/actions/workflows/checks.yml/badge.svg)](https://github.com/harsh-052005/OncoLens-AI/actions/workflows/checks.yml)
 
 OncoLens AI is a research workspace for exploring how a breast mass classifier arrives at a prediction. Choose a public sample, trace all 30 measurements through an interactive contribution chart, and export a [PDF report](docs/Sample-report.pdf).

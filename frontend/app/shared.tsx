@@ -1,6 +1,6 @@
 export function Brand() {
   return (
-    <a className="brand" href="/">
+    <a className="brand" href={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/"}>
       <svg
         width="39"
         height="39"

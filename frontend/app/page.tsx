@@ -266,10 +266,18 @@ export default function Home() {
                 <h3>Developers</h3>
                 <code>POST /api/v1/predict</code>
                 <p>
-                  Issue a one-hour API key in the workspace. Use JSON batches of
+                  Self-host the API to issue one-hour keys. Use JSON batches of
                   up to 50 samples.
                 </p>
-                <a href="/docs">Open API explorer ↗</a>
+                <a
+                  href={
+                    process.env.NEXT_PUBLIC_BASE_PATH
+                      ? "https://github.com/harsh-052005/OncoLens-AI/blob/main/docs/API_DOCUMENTATION.md"
+                      : "/docs"
+                  }
+                >
+                  API documentation ↗
+                </a>
               </article>
               <article id="security">
                 <ShieldCheck />
@@ -325,7 +333,15 @@ export default function Home() {
               <button className="plain" onClick={() => setLight(!light)}>
                 {light ? <Moon /> : <Sun />} Theme
               </button>
-              <a href="/docs">API docs</a>
+              <a
+                href={
+                  process.env.NEXT_PUBLIC_BASE_PATH
+                    ? "https://github.com/harsh-052005/OncoLens-AI/blob/main/docs/API_DOCUMENTATION.md"
+                    : "/docs"
+                }
+              >
+                API docs
+              </a>
               <small>Research use only</small>
             </footer>
           </div>

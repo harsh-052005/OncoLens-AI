@@ -49,7 +49,7 @@ const tabs = [
   "Batch analysis",
   "Reports",
   "Model performance",
-  "API management",
+  process.env.NEXT_PUBLIC_BASE_PATH ? "API guide" : "API management",
   "Activity logs",
   "Settings",
   "Data insights",
@@ -66,12 +66,15 @@ const icons = [
   Settings,
   Activity,
 ];
+const demo = !!process.env.NEXT_PUBLIC_BASE_PATH;
 const base = "/api/v1/";
 async function api<T>(
   path: string,
   method = "GET",
   body?: unknown,
 ): Promise<T> {
+  if (demo)
+    return (await import("./browser-demo")).local(path, method, body) as T;
   const res = await fetch(base + path, {
     method,
     body: JSON.stringify(body),
@@ -138,7 +141,18 @@ function Explain({ r }: { r: Result }) {
           <p>
             <Check size={15} /> All 30 values match a public test sample.
           </p>
-          <a className="outline" href={base + "reports/" + r.id}>
+          <a
+            className="outline"
+            href={demo ? "#workspace" : base + "reports/" + r.id}
+            onClick={
+              demo
+                ? (e) => {
+                    e.preventDefault();
+                    import("./browser-demo").then((m) => m.report(r.id));
+                  }
+                : undefined
+            }
+          >
             <Download size={16} /> Download PDF
           </a>
         </article>
@@ -268,7 +282,15 @@ function Performance() {
             </div>
           ))}
         <p>Dataset SHA-256 · {R.sha256}</p>
-        <a href={base + "models"} target="_blank" rel="noreferrer">
+        <a
+          href={
+            demo
+              ? "https://github.com/harsh-052005/OncoLens-AI/blob/main/ml/evaluation.json"
+              : base + "models"
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
           Full evaluation JSON ↗
         </a>
       </article>
@@ -400,7 +422,18 @@ export default function Workspace({
             {r.label} · {percent(r.p)}
           </small>
           <div className="actions">
-            <a aria-label="Download report" href={base + "reports/" + r.id}>
+            <a
+              aria-label="Download report"
+              href={demo ? "#workspace" : base + "reports/" + r.id}
+              onClick={
+                demo
+                  ? (e) => {
+                      e.preventDefault();
+                      import("./browser-demo").then((m) => m.report(r.id));
+                    }
+                  : undefined
+              }
+            >
               <Download size={18} />
             </a>
             <button
@@ -473,7 +506,7 @@ export default function Workspace({
           >
             <PanelLeft size={19} />
           </button>
-          <small>Research sandbox</small>
+          <small>{demo ? "Browser demo" : "Research sandbox"}</small>
           <button
             aria-label="Find a page"
             onClick={() => palette.current?.showModal()}
@@ -698,7 +731,19 @@ export default function Workspace({
                   }}
                 />
               )}
-              {page === 6 && (
+              {page === 6 && demo && (
+                <article>
+                  <h3>Browser demo</h3>
+                  <p>
+                    Scores and cases stay in this tab. Run the full application
+                    locally to generate API keys.
+                  </p>
+                  <a href="https://github.com/harsh-052005/OncoLens-AI/blob/main/docs/API_DOCUMENTATION.md">
+                    API guide ↗
+                  </a>
+                </article>
+              )}
+              {page === 6 && !demo && (
                 <article>
                   <h3>Sandbox API</h3>
                   <p>

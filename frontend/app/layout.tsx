@@ -7,7 +7,7 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={GeistSans.className}>{children}</body>
+      <body style={{"--cell-art": "url("+(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/cell.webp)"} as React.CSSProperties} className={GeistSans.className}>{children}</body>
     </html>
   );
 }
